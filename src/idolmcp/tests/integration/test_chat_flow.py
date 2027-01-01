@@ -1,5 +1,5 @@
 import pytest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 from src.idolmcp.core.persona import Persona, PersonaConfig
 from src.idolmcp.core.emotion import EmotionEngine, EmotionConfig, EmotionState
 from src.idolmcp.core.memory import MemorySystem, MemoryConfig
@@ -47,9 +47,8 @@ def llm_config():
 
 @pytest.fixture
 def chat_system(persona_config, emotion_config, memory_config, llm_config):
-    with patch('google.generativeai.configure'), \
-         patch('google.generativeai.GenerativeModel') as mock_model:
-        mock_model.return_value.generate_content_async = AsyncMock()
+    with patch('src.idolmcp.core.llm.genai.Client') as mock_client:
+        mock_client.return_value.aio.models.generate_content = AsyncMock()
         
         persona = Persona(persona_config)
         emotion_engine = EmotionEngine(emotion_config)
@@ -69,7 +68,7 @@ async def test_complete_chat_flow(chat_system):
     user_message = "你好！今天過得怎麼樣？"
     
     # Mock LLM response
-    chat_system["llm_service"].model.generate_content_async.return_value.text = "我很好！今天天氣真不錯呢～"
+    chat_system["llm_service"].client.aio.models.generate_content.return_value = MagicMock(text="我很好！今天天氣真不錯呢～")
     
     # Process message through the system
     # 1. Update emotion based on message
@@ -102,8 +101,8 @@ async def test_complete_chat_flow(chat_system):
     assert len(chat_system["memory_system"].get_memories(user_id)) == 1
     
     # Verify LLM service was called with correct parameters
-    chat_system["llm_service"].model.generate_content_async.assert_called_once()
-    call_args = chat_system["llm_service"].model.generate_content_async.call_args[0]
+    chat_system["llm_service"].client.aio.models.generate_content.assert_called_once()
+    call_args = [chat_system["llm_service"].client.aio.models.generate_content.call_args.kwargs["contents"]]
     assert user_message in call_args[0]
     assert "Context" in call_args[0]
     assert "Style" in call_args[0] 

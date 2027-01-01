@@ -306,11 +306,13 @@ npm run dev
 
 ## 📜 授權說明
 
-本專案採用 MIT License 授權。
+本專案的程式碼採用 [MIT License](LICENSE) 授權。
+
+`frontend/public/libs/` 裡的 Live2D Cubism Core，以及 `frontend/public/models/` 裡的 Live2D 模型（Haru、Hiyori、PinkFox）不屬於 MIT 授權，使用與再散布請依各自的授權條款（例如 Live2D 的 Proprietary Software License 與 Free Material License）。
 
 ## 📬 聯絡方式
 
 如果你也想做自己的偶像型 AI，或想一起打磨角色設計，歡迎聯絡我！
 
 - Email: kesoner666@gmail.com
-- GitHub: [Kesoner]([https://github.com/kesoner])
+- GitHub: [kesoner](https://github.com/kesoner)
