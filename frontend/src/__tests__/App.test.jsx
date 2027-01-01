@@ -147,11 +147,12 @@ describe('App Component', () => {
     }, { timeout: 2000 });
     
     await waitFor(() => {
-      expect(screen.getByText('Hello!')).toBeInTheDocument();
+      // The user's message and the mocked reply are both "Hello!"
+      expect(screen.getAllByText('Hello!').length).toBeGreaterThanOrEqual(2);
     }, { timeout: 2000 });
     
     await waitFor(() => {
-      expect(screen.getByText(`${mockResponse.emotion} (${mockResponse.emotion_intensity.toFixed(2)})`)).toBeInTheDocument();
+      expect(screen.getAllByText(`${mockResponse.emotion} (${mockResponse.emotion_intensity.toFixed(2)})`).length).toBeGreaterThan(0);
     }, { timeout: 2000 });
   });
 }); 

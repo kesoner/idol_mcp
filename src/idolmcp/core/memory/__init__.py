@@ -2,7 +2,7 @@ from typing import Dict, List, Optional
 from datetime import datetime, timedelta
 from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, Integer, String, DateTime, JSON
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 Base = declarative_base()

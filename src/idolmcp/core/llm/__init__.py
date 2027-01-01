@@ -1,7 +1,8 @@
 from typing import Dict, List, Optional
 from enum import Enum
 from pydantic import BaseModel
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 import os
 from dotenv import load_dotenv
 import logging
@@ -31,10 +32,7 @@ class LLMService:
         if self.config.provider == LLMProvider.GEMINI:
             try:
                 logger.info(f"初始化 Gemini API，使用模型: {self.config.model_name}")
-                genai.configure(api_key=self.config.api_key)
-                self.model = genai.GenerativeModel(
-                    model_name=self.config.model_name
-                )
+                self.client = genai.Client(api_key=self.config.api_key)
                 logger.info("Gemini API 初始化成功")
             except Exception as e:
                 logger.error(f"初始化 Gemini API 時發生錯誤: {str(e)}")
@@ -56,12 +54,13 @@ class LLMService:
                 formatted_prompt = self.format_prompt(prompt, context, style)
                 logger.debug(f"格式化後的提示詞: {formatted_prompt}")
                 
-                response = await self.model.generate_content_async(
-                    formatted_prompt,
-                    generation_config=genai.types.GenerationConfig(
+                response = await self.client.aio.models.generate_content(
+                    model=self.config.model_name,
+                    contents=formatted_prompt,
+                    config=types.GenerateContentConfig(
                         temperature=self.config.temperature,
                         max_output_tokens=self.config.max_tokens,
-                    )
+                    ),
                 )
                 
                 if not response.text:

@@ -65,7 +65,7 @@ class IdolMCP:
             self.llm_config = LLMConfig(
                 provider=LLMProvider[os.getenv("LLM_PROVIDER", "GEMINI")],
                 api_key=os.getenv("LLM_API_KEY"),
-                model_name=os.getenv("LLM_MODEL", "gemini-pro"),
+                model_name=os.getenv("LLM_MODEL", "gemini-2.0-flash"),
                 temperature=float(os.getenv("LLM_TEMPERATURE", "0.7")),
                 max_tokens=int(os.getenv("LLM_MAX_TOKENS", "1000"))
             )
